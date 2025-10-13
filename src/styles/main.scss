@@ -1,0 +1,14 @@
+@import "variables";
+@import "reset";
+
+body {
+  font-family: $font-main;
+  background-color: $color-bg;
+  display: flex;
+  justify-content: center;
+}
+
+:is(h1, h2, h3) {
+  text-align: center;
+  color: $color-title;
+}
