@@ -1,14 +1,30 @@
 // Colors
+$header-border-color: #B2BEB5;
 $color-bg: #f5f5f5;
 $color-border: #000000;
 $color-cell: #fff;
 $color-cell-error: #ffe5e5;
 $color-cell-readonly: #f5f5f5;
 $color-title: #5f9ea0;
+$color-cell-border: #ccc;
+$error-bg: rgba(255, 0, 0, 0.25);
+$correct-bg: rgba(0, 200, 0, 0.25);
+$hint-bg: rgba(0, 180, 255, 0.25);
+$readonly-bg: #f7f7f7;
+$digits-used-bg: #e0e0e0;
+$digits-used-color: #999;
+$hint-btn-bg: #ffc107;
+$hint-btn-bg-hover: #ffb300;
+$hint-btn-bg-disabled: #ddd;
 
 // Sizes
 $cell-size: 50px;
 $grid-size: 450px;
+$digit-size: 32px;
+
+// Radius
+$radius-default: 6px;
+$radius-medium: 8px;
 
 // Fonts
 $font-main: 'Raleway', sans-serif;
