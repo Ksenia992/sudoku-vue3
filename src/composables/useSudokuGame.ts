@@ -4,7 +4,7 @@ import { SudokuRanks } from '@/types';
 import type { Cell, CellValue } from '@/types';
 import { useSudokuTimer } from '@/composables/useSudokuTimer';
 import { useSudokuStorage } from '@/composables/useSudokuStorage';
-import { scoreLogic } from "@/helpers/scoreLogic";
+import { scoreLogic } from '@/helpers/scoreLogic';
 
 // --- Constants ------------------------------------------------------
 
@@ -28,9 +28,10 @@ const gameScore = ref(0);
 const finalScore = ref<number | null>(null);
 const correctSet = ref<Set<number>>(new Set());
 
-const { handleCorrectInput, handleIncorrectInput, resetCellState } =
-    scoreLogic(gameScore, correctSet);
-
+const { handleCorrectInput, handleIncorrectInput, resetCellState } = scoreLogic(
+  gameScore,
+  correctSet
+);
 
 let initialized = false;
 let timer: ReturnType<typeof useSudokuTimer>;
@@ -38,8 +39,8 @@ let storage: ReturnType<typeof useSudokuStorage>;
 
 const totalScore = computed((): number => finalScore.value ?? gameScore.value);
 const isGameWon = computed(
-    (): boolean =>
-        grid.value.length > 0 && grid.value.every((cell, i) => cell.value === solution.value[i])
+  (): boolean =>
+    grid.value.length > 0 && grid.value.every((cell, i) => cell.value === solution.value[i])
 );
 
 // --- Main composable ------------------------------------------------
@@ -63,7 +64,7 @@ export function useSudokuGame() {
     solution.value = [];
   }
 
-  function generateNewGrid(difficulty: SudokuRanks): { grid: Cell[], solution: (number | null)[] } {
+  function generateNewGrid(difficulty: SudokuRanks): { grid: Cell[]; solution: (number | null)[] } {
     const sudoku = getSudoku(difficulty);
     const puzzleChars = sudoku.puzzle.split('');
     const solutionChars = sudoku.solution.split('');
@@ -178,22 +179,22 @@ export function useSudokuGame() {
 
   function hideExtraCells(indices: number[], count: number) {
     shuffle(indices)
-        .slice(0, count)
-        .forEach((i) => {
-          const cell = grid.value[i]!;
-          cell.readonly = false;
-          cell.value = null;
-        });
+      .slice(0, count)
+      .forEach((i) => {
+        const cell = grid.value[i]!;
+        cell.readonly = false;
+        cell.value = null;
+      });
   }
 
   function revealMoreCells(indices: number[], count: number) {
     shuffle(indices)
-        .slice(0, count)
-        .forEach((i) => {
-          const cell = grid.value[i]!;
-          cell.readonly = true;
-          cell.value = solution.value[i] as CellValue;
-        });
+      .slice(0, count)
+      .forEach((i) => {
+        const cell = grid.value[i]!;
+        cell.readonly = true;
+        cell.value = solution.value[i] as CellValue;
+      });
   }
 
   function balanceVisibleCellsToRank({ min, max }: { min: number; max: number }) {
@@ -204,7 +205,6 @@ export function useSudokuGame() {
     if (visibleCount > max) hideExtraCells(visibleIndices, visibleCount - max);
     if (visibleCount < min) revealMoreCells(hiddenIndices, min - visibleCount);
   }
-
 
   function shuffle<T>(arr: T[]): T[] {
     const copy = [...arr];
