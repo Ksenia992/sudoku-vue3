@@ -1,6 +1,22 @@
 {
   "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "exclude": ["node_modules"],
   "compilerOptions": {
+    "jsxImportSource": "vue",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "declaration": true,
+    "target": "ES2020",
+    "module": "ESNext",
+    "lib": ["esnext", "dom"],
+    "jsx": "preserve",
+    "resolveJsonModule": false,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
     /* === type roots === */
     "types": ["vite/client"],
 

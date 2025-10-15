@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
+    "tests": "vitest",
     "preview": "vite preview",
     "lint": "eslint --ext .ts,.vue src",
     "lint:fix": "eslint --fix --ext .ts,.vue src"
@@ -19,13 +20,16 @@
     "@vitejs/plugin-vue": "^5.0.4",
     "@vue/eslint-config-prettier": "^9.0.0",
     "@vue/eslint-config-typescript": "^12.0.0",
+    "@vue/test-utils": "^2.4.6",
     "@vue/tsconfig": "^0.8.1",
     "eslint": "^8.57.0",
     "eslint-plugin-vue": "^9.25.0",
+    "jsdom": "^24.1.0",
     "prettier": "^3.2.5",
     "sass": "^1.62.1",
     "typescript": "^5.5.3",
     "vite": "^5.0.12",
+    "vitest": "^3.2.4",
     "vue-tsc": "^2.1.10"
   }
 }

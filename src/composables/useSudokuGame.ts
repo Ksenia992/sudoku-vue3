@@ -43,6 +43,15 @@ const isGameWon = computed(
     grid.value.length > 0 && grid.value.every((cell, i) => cell.value === solution.value[i])
 );
 
+function shuffle<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i]!, copy[j]!] = [copy[j]!, copy[i]!];
+  }
+  return copy;
+}
+
 // --- Main composable ------------------------------------------------
 
 export function useSudokuGame() {
@@ -206,15 +215,6 @@ export function useSudokuGame() {
     if (visibleCount < min) revealMoreCells(hiddenIndices, min - visibleCount);
   }
 
-  function shuffle<T>(arr: T[]): T[] {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i]!, copy[j]!] = [copy[j]!, copy[i]!];
-    }
-    return copy;
-  }
-
   if (!grid.value.length) {
     startNewGame();
   }
@@ -234,3 +234,5 @@ export function useSudokuGame() {
     MAX_HINTS,
   };
 }
+
+export const __test__ = { shuffle, solution };

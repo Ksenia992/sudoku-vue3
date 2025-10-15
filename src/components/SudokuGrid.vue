@@ -35,7 +35,7 @@ export default defineComponent({
     },
     isGameWon: {
       type: Boolean,
-      required: true,
+      default: false,
     },
   },
   emits: ['input'],
