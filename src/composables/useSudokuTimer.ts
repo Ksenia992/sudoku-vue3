@@ -4,10 +4,11 @@ export function useSudokuTimer() {
   const seconds = ref<number>(0);
   const startedAt = ref<number | null>(null);
   let timerId: number | null = null;
+  let wasPaused: boolean = false;
 
   function start() {
     stop();
-    startedAt.value = Date.now();
+    startedAt.value = Date.now() - seconds.value * 1000;
     timerId = window.setInterval(() => {
       if (startedAt.value) {
         seconds.value = Math.floor((Date.now() - startedAt.value) / 1000);
@@ -28,7 +29,27 @@ export function useSudokuTimer() {
     startedAt.value = null;
   }
 
-  onUnmounted(stop);
+  function handleVisibilityChange() {
+    const hidden = document.hidden;
+
+    if (hidden && timerId) {
+      stop();
+      wasPaused = true;
+      return;
+    }
+
+    if (!hidden && wasPaused) {
+      start();
+      wasPaused = false;
+    }
+  }
+
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+
+  onUnmounted(() => {
+    stop();
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+  });
 
   return {
     seconds,

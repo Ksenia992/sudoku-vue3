@@ -10,7 +10,7 @@ export default defineConfig({
     test: {
         environmentMatchGlobs: [
             ['src/helpers/**/*.spec.ts', 'node'],
-            ['src/composables/**/*.spec.ts', 'node'],
+            ['src/composables/**/*.spec.ts', 'jsdom'],
             ['src/components/**/*.spec.ts', 'jsdom'],
         ],
         globals: true
